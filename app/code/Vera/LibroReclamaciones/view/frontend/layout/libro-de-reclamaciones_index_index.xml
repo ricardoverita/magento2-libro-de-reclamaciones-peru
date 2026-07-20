@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Libro de Reclamaciones</title>
+        <css src="Vera_LibroReclamaciones::css/source/_module.less"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Vera\LibroReclamaciones\Block\Form" name="vera.reclamation.form" template="Vera_LibroReclamaciones::form/form.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

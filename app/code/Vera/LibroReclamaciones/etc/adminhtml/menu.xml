@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<menu xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <add id="Vera_LibroReclamaciones::reclamaciones"
+         title="Libro de Reclamaciones"
+         module="Vera_LibroReclamaciones"
+         sortOrder="85"
+         parent="Magento_Reports::report"
+         resource="Vera_LibroReclamaciones::reclamaciones"/>
+    <add id="Vera_LibroReclamaciones::listing"
+         title="Registros"
+         module="Vera_LibroReclamaciones"
+         sortOrder="10"
+         parent="Vera_LibroReclamaciones::reclamaciones"
+         action="verareclamaciones/reclamation/index"
+         resource="Vera_LibroReclamaciones::manage"/>
+    <add id="Vera_LibroReclamaciones::config"
+         title="Configuración"
+         module="Vera_LibroReclamaciones"
+         sortOrder="20"
+         parent="Vera_LibroReclamaciones::reclamaciones"
+         action="adminhtml/system_config/edit/section/vera_libro_reclamaciones"
+         resource="Vera_LibroReclamaciones::config"/>
+</menu>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array"><item name="provider" xsi:type="string">verareclamaciones_reclamation_listing.verareclamaciones_reclamation_listing_data_source</item><item name="deps" xsi:type="string">verareclamaciones_reclamation_listing.verareclamaciones_reclamation_listing_data_source</item></item>
+        <item name="spinner" xsi:type="string">reclamation_columns</item>
+        <item name="buttons" xsi:type="array">
+            <item name="export_csv" xsi:type="array">
+                <item name="name" xsi:type="string">export_csv</item>
+                <item name="label" xsi:type="string" translate="true">Exportar CSV</item>
+                <item name="class" xsi:type="string">primary</item>
+                <item name="url" xsi:type="string">verareclamaciones/reclamation/exportCsv</item>
+            </item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>reclamation_columns</spinner>
+        <deps><dep>verareclamaciones_reclamation_listing.verareclamaciones_reclamation_listing_data_source</dep></deps>
+    </settings>
+    <dataSource name="verareclamaciones_reclamation_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings><storageConfig><param name="indexField" xsi:type="string">entity_id</param></storageConfig><updateUrl path="mui/index/render"/></settings>
+        <aclResource>Vera_LibroReclamaciones::manage</aclResource>
+        <dataProvider class="Vera\LibroReclamaciones\Ui\Component\Listing\DataProvider" name="verareclamaciones_reclamation_listing_data_source">
+            <settings><requestFieldName>entity_id</requestFieldName><primaryFieldName>entity_id</primaryFieldName></settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings><sticky>true</sticky></settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="reclamation_columns">
+        <column name="record_number"><settings><filter>text</filter><label>Número</label><sorting>desc</sorting></settings></column>
+        <column name="created_at"><settings><filter>dateRange</filter><label>Fecha</label><dataType>date</dataType></settings></column>
+        <column name="consumer_firstname"><settings><filter>text</filter><label>Nombres</label></settings></column>
+        <column name="consumer_lastname"><settings><filter>text</filter><label>Apellidos</label></settings></column>
+        <column name="email"><settings><filter>text</filter><label>Correo</label></settings></column>
+        <column name="complaint_type"><settings><filter>select</filter><label>Tipo</label><options class="Vera\LibroReclamaciones\Ui\Component\Listing\Column\ComplaintTypeOptions"/></settings></column>
+        <column name="status"><settings><filter>select</filter><label>Estado</label><options class="Vera\LibroReclamaciones\Ui\Component\Listing\Column\StatusOptions"/></settings></column>
+        <actionsColumn name="actions" class="Magento\Ui\Component\Listing\Columns\Actions"><settings><indexField>entity_id</indexField><label>Acciones</label></settings><actions><action name="view"><settings><label>Ver detalle</label><url path="verareclamaciones/reclamation/view"><param name="id">${ $.$data.entity_id }</param></url></settings></action></actions></actionsColumn>
+    </columns>
+</listing>

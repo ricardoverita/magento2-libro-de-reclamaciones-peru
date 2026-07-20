@@ -1,0 +1,28 @@
+<?php
+/** @var \Vera\LibroReclamaciones\Block\Adminhtml\Reclamation\View $block */
+$model = $block->getModel();
+$provider = $block->getProviderData();
+$esc = static fn($value): string => $block->escapeHtml((string)$value);
+$value = static fn(string $field): string => $block->escapeHtmlAttr((string)$model->getData($field));
+?>
+<div class="page-main-actions"><div class="page-actions"><button class="action-secondary" onclick="window.open('<?= $block->escapeJs($block->getPrintUrl()) ?>','_blank')"><span><?= $block->escapeHtml(__('Imprimir')) ?></span></button> <a class="action-secondary" href="<?= $block->escapeUrl($block->getPdfUrl()) ?>"><span><?= $block->escapeHtml(__('Descargar PDF')) ?></span></a> <a class="action-secondary" href="<?= $block->escapeUrl($block->getUrl('verareclamaciones/reclamation/index')) ?>"><span><?= $block->escapeHtml(__('Volver')) ?></span></a></div></div>
+<div class="admin__page-section">
+    <div class="admin__page-section-title"><span class="title"><?= $esc(__('Hoja de reclamación %1', $model->getData('record_number'))) ?></span></div>
+    <div class="admin__page-section-content"><p><strong><?= $esc(__('Proveedor')) ?>:</strong> <?= $esc($provider['name']) ?> | <strong>RUC:</strong> <?= $esc($provider['ruc']) ?><br><?= $esc($provider['address']) ?></p></div>
+    <div class="admin__page-section-title"><span class="title"><?= $esc(__('1. Consumidor reclamante')) ?></span></div>
+    <div class="admin__page-section-content"><p><strong><?= $esc(__('Nombre')) ?>:</strong> <?= $esc($model->getData('consumer_firstname') . ' ' . $model->getData('consumer_lastname')) ?><br><strong><?= $esc(__('Documento')) ?>:</strong> <?= $esc($model->getData('document_type') . ' ' . $model->getData('document_number')) ?><br><strong><?= $esc(__('Domicilio')) ?>:</strong> <?= nl2br($esc($model->getData('consumer_address'))) ?><br><strong><?= $esc(__('Teléfono / Email')) ?>:</strong> <?= $esc($model->getData('phone')) ?> / <?= $esc($model->getData('email')) ?><br><strong><?= $esc(__('Menor de edad')) ?>:</strong> <?= $model->getData('is_minor') ? $esc(__('Sí')) : $esc(__('No')) ?><?php if ($model->getData('parent_name')): ?><br><strong><?= $esc(__('Padre, madre o tutor')) ?>:</strong> <?= $esc($model->getData('parent_name')) ?><?php endif; ?></p></div>
+    <div class="admin__page-section-title"><span class="title"><?= $esc(__('2. Bien contratado')) ?></span></div>
+    <div class="admin__page-section-content"><p><strong><?= $esc(__('Tipo')) ?>:</strong> <?= $esc($model->getData('item_type')) ?><br><strong><?= $esc(__('Pedido')) ?>:</strong> <?= $esc($model->getData('order_increment_id')) ?><br><strong><?= $esc(__('Monto')) ?>:</strong> <?= $esc($model->getData('claimed_amount')) ?><br><strong><?= $esc(__('Descripción')) ?>:</strong><br><?= nl2br($esc($model->getData('item_description'))) ?></p></div>
+    <div class="admin__page-section-title"><span class="title"><?= $esc(__('3. Reclamo y pedido')) ?></span></div>
+    <div class="admin__page-section-content"><p><strong><?= $esc(__('Tipo')) ?>:</strong> <?= $esc($model->getData('complaint_type')) ?><br><strong><?= $esc(__('Detalle')) ?>:</strong><br><?= nl2br($esc($model->getData('complaint_detail'))) ?><br><strong><?= $esc(__('Pedido del consumidor')) ?>:</strong><br><?= nl2br($esc($model->getData('consumer_request'))) ?></p></div>
+    <div class="admin__page-section-title"><span class="title"><?= $esc(__('4. Acciones del proveedor')) ?></span></div>
+    <div class="admin__page-section-content">
+        <form action="<?= $block->escapeUrl($block->getFormUrl()) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <div class="admin__field field"><label class="admin__field-label" for="status"><span><?= $esc(__('Estado')) ?></span></label><div class="admin__field-control"><select name="status" id="status"><option value="new" <?= $model->getData('status') === 'new' ? 'selected' : '' ?>><?= $esc(__('Nuevo')) ?></option><option value="in_review" <?= $model->getData('status') === 'in_review' ? 'selected' : '' ?>><?= $esc(__('En revisión')) ?></option><option value="responded" <?= $model->getData('status') === 'responded' ? 'selected' : '' ?>><?= $esc(__('Respondido')) ?></option><option value="closed" <?= $model->getData('status') === 'closed' ? 'selected' : '' ?>><?= $esc(__('Cerrado')) ?></option></select></div></div>
+            <div class="admin__field field"><label class="admin__field-label" for="response_date"><span><?= $esc(__('Fecha de comunicación de respuesta')) ?></span></label><div class="admin__field-control"><input class="admin__control-text" type="date" name="response_date" id="response_date" value="<?= $block->escapeHtmlAttr($block->getResponseDateValue()) ?>"></div></div>
+            <div class="admin__field field"><label class="admin__field-label" for="provider_actions"><span><?= $esc(__('Observaciones y acciones adoptadas')) ?></span></label><div class="admin__field-control"><textarea class="admin__control-text" name="provider_actions" id="provider_actions" rows="8"><?= $esc($model->getData('provider_actions')) ?></textarea></div></div>
+            <button type="submit" class="action-primary"><span><?= $esc(__('Guardar cambios')) ?></span></button>
+        </form>
+    </div>
+</div>

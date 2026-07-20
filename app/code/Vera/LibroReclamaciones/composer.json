@@ -1,0 +1,10 @@
+{
+  "name": "vera/module-libro-reclamaciones",
+  "description": "Libro de Reclamaciones para Magento 2",
+  "type": "magento2-module",
+  "license": "MIT",
+  "autoload": {
+    "files": ["registration.php"],
+    "psr-4": {"Vera\\LibroReclamaciones\\": ""}
+  }
+}

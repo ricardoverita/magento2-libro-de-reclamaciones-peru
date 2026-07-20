@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="vera_libro_reclamaciones" resource="default" engine="innodb" comment="Libro de Reclamaciones">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="varchar" name="record_number" length="32" nullable="true" comment="Official Record Number"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer ID"/>
+        <column xsi:type="varchar" name="order_increment_id" length="50" nullable="true" comment="Order Number"/>
+        <column xsi:type="varchar" name="consumer_firstname" length="100" nullable="false" comment="Consumer First Name"/>
+        <column xsi:type="varchar" name="consumer_lastname" length="150" nullable="false" comment="Consumer Last Name"/>
+        <column xsi:type="varchar" name="document_type" length="10" nullable="false" comment="Document Type"/>
+        <column xsi:type="varchar" name="document_number" length="30" nullable="false" comment="Document Number"/>
+        <column xsi:type="text" name="consumer_address" nullable="false" comment="Consumer Address"/>
+        <column xsi:type="varchar" name="phone" length="40" nullable="false" comment="Phone"/>
+        <column xsi:type="varchar" name="email" length="255" nullable="false" comment="Email"/>
+        <column xsi:type="boolean" name="is_minor" nullable="false" default="0" comment="Is Minor"/>
+        <column xsi:type="varchar" name="parent_name" length="255" nullable="true" comment="Parent or Guardian"/>
+        <column xsi:type="varchar" name="item_type" length="20" nullable="false" comment="Contracted Item Type"/>
+        <column xsi:type="text" name="item_description" nullable="false" comment="Contracted Item Description"/>
+        <column xsi:type="decimal" name="claimed_amount" scale="2" precision="12" nullable="true" comment="Claimed Amount"/>
+        <column xsi:type="varchar" name="complaint_type" length="20" nullable="false" comment="Complaint Type"/>
+        <column xsi:type="text" name="complaint_detail" nullable="false" comment="Complaint Detail"/>
+        <column xsi:type="text" name="consumer_request" nullable="false" comment="Consumer Request"/>
+        <column xsi:type="varchar" name="status" length="20" nullable="false" default="new" comment="Status"/>
+        <column xsi:type="text" name="provider_actions" nullable="true" comment="Provider Actions"/>
+        <column xsi:type="datetime" name="response_date" nullable="true" comment="Response Date"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VERA_LIBRO_RECLAMACIONES_RECORD_NUMBER_UNQ">
+            <column name="record_number"/>
+        </constraint>
+        <index referenceId="VERA_LIBRO_RECLAMACIONES_CUSTOMER_ID_IDX" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+        <index referenceId="VERA_LIBRO_RECLAMACIONES_STATUS_IDX" indexType="btree">
+            <column name="status"/>
+        </index>
+    </table>
+</schema>

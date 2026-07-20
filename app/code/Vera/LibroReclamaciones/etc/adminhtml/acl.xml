@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<acl xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <resources>
+        <resource id="Magento_Backend::admin">
+            <resource id="Vera_LibroReclamaciones::reclamaciones" title="Libro de Reclamaciones" sortOrder="90">
+                <resource id="Vera_LibroReclamaciones::manage" title="Gestionar reclamaciones"/>
+                <resource id="Vera_LibroReclamaciones::export" title="Exportar reclamaciones"/>
+            </resource>
+            <resource id="Vera_LibroReclamaciones::config" title="Configuración del Libro de Reclamaciones"/>
+        </resource>
+    </resources>
+</acl>

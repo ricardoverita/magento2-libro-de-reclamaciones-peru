@@ -1,0 +1,7 @@
+<?php $number = $block->getSuccessNumber(); ?>
+<div class="vera-reclamation-success">
+    <div class="message success"><span><?= $block->escapeHtml(__('Tu registro fue enviado correctamente.')) ?></span></div>
+    <?php if ($number): ?><p><?= $block->escapeHtml(__('Número de hoja de reclamación: %1', $number)) ?></p><?php endif; ?>
+    <p><?= $block->escapeHtml(__('Hemos enviado una constancia al correo indicado. Conserva este número para tus consultas.')) ?></p>
+    <div class="actions-toolbar"><div class="primary"><a class="action primary" href="<?= $block->escapeUrl($block->getUrl('')) ?>"><span><?= $block->escapeHtml(__('Volver a la tienda')) ?></span></a></div></div>
+</div>

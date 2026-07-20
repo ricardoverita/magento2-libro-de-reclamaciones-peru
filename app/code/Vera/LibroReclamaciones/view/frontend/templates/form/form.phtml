@@ -1,0 +1,53 @@
+<?php
+/** @var \Vera\LibroReclamaciones\Block\Form $block */
+$provider = $block->getProviderData();
+$value = static fn(string $field): string => $block->escapeHtmlAttr($block->getFormValue($field));
+?>
+<div class="vera-reclamation-wrapper">
+    <div class="page-title-wrapper"><h1 class="page-title"><span class="base"><?= $block->escapeHtml(__('Libro de Reclamaciones')) ?></span></h1></div>
+    <p><?= $block->escapeHtml(__('Completa el formulario para registrar tu queja o reclamo. Los campos marcados con * son obligatorios.')) ?></p>
+
+    <?php if (!$provider['name'] || !$provider['ruc'] || !$provider['address']): ?>
+        <div class="message warning"><span><?= $block->escapeHtml(__('El administrador debe completar los datos del proveedor en la configuración del módulo.')) ?></span></div>
+    <?php endif; ?>
+
+    <form class="form form-reclamation" action="<?= $block->escapeUrl($block->getFormAction()) ?>" method="post" id="reclamation-form" data-mage-init='{"validation":{}}'>
+        <?= $block->getBlockHtml('formkey') ?>
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $block->escapeHtml(__('Datos del proveedor')) ?></span></legend>
+            <div class="field"><strong><?= $block->escapeHtml($provider['name']) ?></strong><br><?= $block->escapeHtml(__('RUC: %1', $provider['ruc'])) ?><br><?= nl2br($block->escapeHtml($provider['address'])) ?></div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $block->escapeHtml(__('1. Identificación del consumidor reclamante')) ?></span></legend>
+            <div class="field required"><label class="label" for="consumer_firstname"><span><?= $block->escapeHtml(__('Nombres')) ?></span></label><div class="control"><input id="consumer_firstname" name="consumer_firstname" type="text" class="input-text" value="<?= $value('consumer_firstname') ?>" required></div></div>
+            <div class="field required"><label class="label" for="consumer_lastname"><span><?= $block->escapeHtml(__('Apellidos')) ?></span></label><div class="control"><input id="consumer_lastname" name="consumer_lastname" type="text" class="input-text" value="<?= $value('consumer_lastname') ?>" required></div></div>
+            <div class="field required"><label class="label" for="document_type"><span><?= $block->escapeHtml(__('Tipo de documento')) ?></span></label><div class="control"><select id="document_type" name="document_type" required><option value="">--</option><?php foreach (['DNI' => 'DNI', 'CE' => 'Carné de extranjería', 'PASSPORT' => 'Pasaporte', 'OTHER' => 'Otro'] as $key => $label): ?><option value="<?= $key ?>" <?= $block->getFormValue('document_type') === $key ? 'selected' : '' ?>><?= $block->escapeHtml($label) ?></option><?php endforeach; ?></select></div></div>
+            <div class="field required"><label class="label" for="document_number"><span><?= $block->escapeHtml(__('Número de documento')) ?></span></label><div class="control"><input id="document_number" name="document_number" type="text" class="input-text" value="<?= $value('document_number') ?>" required></div></div>
+            <div class="field required"><label class="label" for="consumer_address"><span><?= $block->escapeHtml(__('Domicilio')) ?></span></label><div class="control"><textarea id="consumer_address" name="consumer_address" required><?= $value('consumer_address') ?></textarea></div></div>
+            <div class="field required"><label class="label" for="phone"><span><?= $block->escapeHtml(__('Teléfono')) ?></span></label><div class="control"><input id="phone" name="phone" type="text" class="input-text" value="<?= $value('phone') ?>" required></div></div>
+            <div class="field required"><label class="label" for="email"><span><?= $block->escapeHtml(__('Correo electrónico')) ?></span></label><div class="control"><input id="email" name="email" type="email" class="input-text" value="<?= $value('email') ?>" required></div></div>
+            <div class="field choice"><input id="is_minor" name="is_minor" value="1" type="checkbox" <?= $block->getFormValue('is_minor') ? 'checked' : '' ?>><label for="is_minor"><span><?= $block->escapeHtml(__('Soy menor de edad')) ?></span></label></div>
+            <div class="field"><label class="label" for="parent_name"><span><?= $block->escapeHtml(__('Padre, madre o tutor (si corresponde)')) ?></span></label><div class="control"><input id="parent_name" name="parent_name" type="text" class="input-text" value="<?= $value('parent_name') ?>"></div></div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $block->escapeHtml(__('2. Identificación del bien contratado')) ?></span></legend>
+            <div class="field required"><label class="label" for="item_type"><span><?= $block->escapeHtml(__('Tipo')) ?></span></label><div class="control"><select id="item_type" name="item_type" required><option value="">--</option><option value="product" <?= $block->getFormValue('item_type') === 'product' ? 'selected' : '' ?>><?= $block->escapeHtml(__('Producto')) ?></option><option value="service" <?= $block->getFormValue('item_type') === 'service' ? 'selected' : '' ?>><?= $block->escapeHtml(__('Servicio')) ?></option></select></div></div>
+            <div class="field"><label class="label" for="order_increment_id"><span><?= $block->escapeHtml(__('Número de pedido')) ?></span></label><div class="control"><input id="order_increment_id" name="order_increment_id" type="text" class="input-text" value="<?= $value('order_increment_id') ?>"></div></div>
+            <div class="field required"><label class="label" for="item_description"><span><?= $block->escapeHtml(__('Descripción')) ?></span></label><div class="control"><textarea id="item_description" name="item_description" required><?= $value('item_description') ?></textarea></div></div>
+            <div class="field"><label class="label" for="claimed_amount"><span><?= $block->escapeHtml(__('Monto reclamado (S/)')) ?></span></label><div class="control"><input id="claimed_amount" name="claimed_amount" type="number" min="0" step="0.01" class="input-text" value="<?= $value('claimed_amount') ?>"></div></div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $block->escapeHtml(__('3. Detalle de la reclamación y pedido del consumidor')) ?></span></legend>
+            <div class="field required"><label class="label" for="complaint_type"><span><?= $block->escapeHtml(__('Tipo de atención')) ?></span></label><div class="control"><select id="complaint_type" name="complaint_type" required><option value="">--</option><option value="complaint" <?= $block->getFormValue('complaint_type') === 'complaint' ? 'selected' : '' ?>><?= $block->escapeHtml(__('Reclamo: disconformidad relacionada con productos o servicios')) ?></option><option value="query" <?= $block->getFormValue('complaint_type') === 'query' ? 'selected' : '' ?>><?= $block->escapeHtml(__('Queja: malestar o descontento con la atención')) ?></option></select></div></div>
+            <div class="field required"><label class="label" for="complaint_detail"><span><?= $block->escapeHtml(__('Detalle')) ?></span></label><div class="control"><textarea id="complaint_detail" name="complaint_detail" required><?= $value('complaint_detail') ?></textarea></div></div>
+            <div class="field required"><label class="label" for="consumer_request"><span><?= $block->escapeHtml(__('Pedido del consumidor')) ?></span></label><div class="control"><textarea id="consumer_request" name="consumer_request" required><?= $value('consumer_request') ?></textarea></div></div>
+        </fieldset>
+
+        <div class="field choice required"><input id="privacy_accept" name="privacy_accept" value="1" type="checkbox" required><label for="privacy_accept"><span><?= $block->escapeHtml(__('Declaro que la información proporcionada es verdadera y acepto el tratamiento de mis datos conforme a la política de privacidad.')) ?></span></label></div>
+        <div class="actions-toolbar"><div class="primary"><button type="submit" class="action primary"><span><?= $block->escapeHtml(__('Enviar reclamación')) ?></span></button></div></div>
+    </form>
+    <div class="vera-reclamation-legal"><p><?= $block->escapeHtml(__('La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para presentar una denuncia ante el INDECOPI.')) ?></p><p><?= $block->escapeHtml(__('El proveedor debe responder en un plazo no mayor a %1 días hábiles, el cual es improrrogable.', $block->getResponseDays())) ?></p></div>
+</div>

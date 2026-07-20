@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <vera_libro_reclamaciones>
+            <general>
+                <enabled>1</enabled>
+                <show_footer_link>1</show_footer_link>
+                <send_customer_email>1</send_customer_email>
+                <send_admin_email>1</send_admin_email>
+                <response_days>15</response_days>
+            </general>
+            <provider>
+                <name></name>
+                <ruc></ruc>
+                <address></address>
+            </provider>
+            <email>
+                <admin_email></admin_email>
+                <sender_identity>general</sender_identity>
+            </email>
+        </vera_libro_reclamaciones>
+    </default>
+</config>
